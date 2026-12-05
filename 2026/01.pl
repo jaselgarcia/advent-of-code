@@ -13,9 +13,17 @@ our %id unless scalar keys %id > 0;
 $id{$_}++;
 
 END {
-    say reduce {
+    say "Most common:" .
+    reduce {
         $a * $b 
     }( sort {
         $id{$b} <=> $id{$a}
     } keys %id)[0..2];
+
+    say "Least common:" .
+    reduce {
+        $a * $b 
+    }( sort {
+        $id{$b} <=> $id{$a}
+    } keys %id)[-3..-1];
 }
